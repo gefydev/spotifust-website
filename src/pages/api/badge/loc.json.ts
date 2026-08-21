@@ -20,7 +20,7 @@ function formatNumber(n: number): string {
 }
 
 export const GET: APIRoute = async () => {
-  const repo = 'GenaDeev/spotifust';
+  const repo = 'gefydev/spotifust';
   let codeLines = 0;
 
   try {

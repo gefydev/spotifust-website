@@ -1,6 +1,6 @@
 // src/utils/github.ts
 export async function getRepoStats() {
-  const repo = 'GenaDeev/spotifust';
+  const repo = 'gefydev/spotifust';
   const headers: Record<string, string> = { 'User-Agent': 'spotifust-website-astro' };
   
   if (import.meta.env.GITHUB_TOKEN) {
@@ -13,7 +13,7 @@ export async function getRepoStats() {
     issues: 0,
     loc: 0,
     contributors: [] as { login: string, avatar_url: string, url: string }[],
-    lastCommit: { timestamp: new Date().toISOString(), author: "GenaDeev" },
+    lastCommit: { timestamp: new Date().toISOString(), author: "gefydev" },
     languageDistribution: [] as { name: string, percentage: number, color: string }[],
     commitActivity: [] as number[]
   };
@@ -152,7 +152,7 @@ export async function getRepoStats() {
     prs: stats.prs || 1,
     issues: stats.issues || 0,
     loc: stats.loc || 2097,
-    contributors: stats.contributors.length ? stats.contributors : [{ login: 'GenaDeev', avatar_url: 'https://avatars.githubusercontent.com/u/0?v=4', url: 'https://github.com/GenaDeev' }],
+    contributors: stats.contributors.length ? stats.contributors : [{ login: 'gefydev', avatar_url: 'https://avatars.githubusercontent.com/u/0?v=4', url: 'https://github.com/gefydev' }],
     lastCommit: stats.lastCommit,
     languageDistribution: stats.languageDistribution.length ? stats.languageDistribution : [{ name: 'Rust', percentage: 100, color: '#dea584' }],
     commitActivity: stats.commitActivity.length === 28 ? stats.commitActivity : Array.from({ length: 28 }, (_, i) => {
@@ -168,7 +168,7 @@ export async function getRepoStats() {
 }
 
 export async function getRoadmap() {
-  const repo = 'GenaDeev/spotifust';
+  const repo = 'gefydev/spotifust';
   try {
     const res = await fetch(`https://raw.githubusercontent.com/${repo}/main/TODO.md`);
     if (!res.ok) throw new Error("Failed to fetch TODO.md");
